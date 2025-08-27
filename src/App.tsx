@@ -1,33 +1,37 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import Product from "./components/Product"
 
 function App() {
-  const [count, setCount] = useState(0)
+  const products = [
+    { id: 1, name: 'Laptop', price: 1000 },
+    { id: 2, name: 'Mobile', price: 500 },
+    { id: 3, name: 'Tablet', price: 300 },
+    { id: 4, name: 'Headphones', price: 200 },
+    { id: 5, name: 'Keyboard', price: 150 },
+    { id: 6, name: 'Mouse', price: 100 },
+    { id: 7, name: 'Monitor', price: 800 },
+    { id: 8, name: 'Printer', price: 600 },
+    { id: 9, name: 'Scanner', price: 400 },
+    { id: 10, name: 'Camera', price: 700 },
+    { id: 11, name: 'Microphone', price: 300 },
+    { id: 12, name: 'Speaker', price: 200 },
+    { id: 13, name: 'Projector', price: 1500 }
+  ]
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className="flex items-center justify-between p-4 bg-gray-200 ">
+        <div className="w-1/2 flex items-center gap-4 flex-col">
+          <h1 className="text-2xl font-bold">Product List</h1>
+          <div className="flex flex-col gap-y-2">
+            {products.map(({id,name,price}) => (
+              
+            <Product key={id} id={id} name={name} price={price}/>
+            ))}
+          </div>
+        </div>
+        <div className="w-1/2"></div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+
     </>
   )
 }
